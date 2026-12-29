@@ -1,0 +1,2 @@
+date_utc,checked_ist,healthy_routes,total_routes,avg_ttfb_ms,verdict
+2026-12-29,"30 Dec 2026, 1:24 am",7,7,702,"✅ All routes healthy"

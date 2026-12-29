@@ -376,6 +376,13 @@ through decoration. Full rationale: [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ---
 
+## 📈 Live status
+
+[`STATUS.md`](STATUS.md) is rewritten every day at 16:00 IST by
+[`.github/workflows/daily-status.yml`](.github/workflows/daily-status.yml): it probes the deployed routes, asserts what
+a visitor would notice (hero copy, project listings, a real `%PDF` from the resume route) and appends a row to
+[`docs/status/history.csv`](docs/status/history.csv). No manual edits — if the site is down, the file says so.
+
 ## 📚 Documentation
 
 | Document | Contents |
