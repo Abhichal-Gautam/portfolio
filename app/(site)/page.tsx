@@ -188,9 +188,9 @@ export default async function HomePage() {
               <span aria-hidden="true">/</span>
               <span>Power BI · DAX</span>
               <span aria-hidden="true">/</span>
-              <span>Pivot Tables</span>
+              <span>PostgreSQL</span>
               <span aria-hidden="true">/</span>
-              <span>JavaScript</span>
+              <span>Python</span>
             </div>
             <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               <span>
