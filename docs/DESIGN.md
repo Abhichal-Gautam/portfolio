@@ -38,7 +38,8 @@ glassmorphism/neon-gradient cluster that dates quickly.
 - **Type** — Inter (variable, self-hosted at build time) for everything readable; JetBrains Mono for labels, dates,
   metric values and code — the analyst's native texture. Display sizes use `clamp()` so headlines never need media
   queries.
-- **Layout** — 1200px max content width, 8px spacing rhythm, section numbers `01…07`, hairline rules instead of heavy
+- **Layout** — one fluid content column (`.container-page`: `max-width: 1680px` with a `clamp(1.25rem, 3.2vw, 3rem)`
+  gutter, so it never jumps on a breakpoint), 8px spacing rhythm, section numbers `01…07`, hairline rules instead of heavy
   cards, one idea per row.
 - **Motion** — 0.7s cubic-bezier(0.16, 1, 0.3, 1) reveal, 60–70ms stagger, 3px card lift on hover, animated pipeline
   pulses. Everything is disabled under `prefers-reduced-motion: reduce`.

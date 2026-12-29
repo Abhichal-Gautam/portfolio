@@ -4,7 +4,6 @@ export default {
   darkMode: 'class',
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
-    container: { center: true, padding: { DEFAULT: '1.25rem', lg: '2rem' }, screens: { '2xl': '1200px' } },
     extend: {
       colors: {
         ink: { 950: '#080A0E', 900: '#0A0C10', 850: '#0E1116', 800: '#12161D', 700: '#1A2029', 600: '#242B36' },

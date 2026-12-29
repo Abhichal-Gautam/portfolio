@@ -90,7 +90,17 @@
 
 /* ── Components ───────────────────────────────────────────────────────────── */
 @layer components {
-  .container-page { @apply container max-w-[1200px]; }
+  /* One deterministic content column.
+     The old version delegated to Tailwind's `container`, whose max-width only applied from the 2xl
+     breakpoint — so the whole header/section grid jumped inward by hundreds of pixels at ~1536px, and
+     two browsers sitting either side of that threshold (different zoom or scrollbar width) rendered two
+     different layouts. A fluid gutter + a single generous cap has no threshold to fall either side of. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 1680px;
+    padding-inline: clamp(1.25rem, 3.2vw, 3rem);
+  }
 
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-[0.22em] text-muted;
