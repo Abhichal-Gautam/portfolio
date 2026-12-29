@@ -1,0 +1,268 @@
+// Portfolio database schema — portable between SQLite (dev) and PostgreSQL (prod).
+// Enums are modelled as validated String fields so the same schema works on both providers.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // switch to "postgresql" for production (see docs/DEPLOYMENT.md)
+  url      = env("DATABASE_URL")
+}
+
+// 1 ── Admin users ------------------------------------------------
+model AdminUser {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  role         String     @default("ADMIN") // ADMIN | EDITOR
+  isActive     Boolean    @default(true)
+  mustChangePw Boolean    @default(false)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  auditLogs    AuditLog[]
+
+  @@index([email])
+}
+
+model Session {
+  id        String    @id
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  userAgent String?
+  ip        String?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  adminId   String?
+  admin     AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  ip        String?
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([entity])
+}
+
+// 2 ── Profile / homepage content --------------------------------
+model Profile {
+  id           String   @id @default("main")
+  fullName     String
+  headline     String
+  subheadline  String
+  intro        String
+  aboutIntro   String
+  aboutJourney String
+  philosophy   String
+  interests    String   @default("") // newline separated
+  location     String
+  email        String
+  phone        String   @default("")
+  linkedinUrl  String   @default("")
+  githubUrl    String   @default("")
+  twitterUrl   String   @default("")
+  photoUrl     String   @default("")
+  availability String   @default("Open to data analytics & BI roles")
+  yearsLabel   String   @default("") // e.g. "Data Research Intern → BI Analyst track"
+  updatedAt    DateTime @updatedAt
+}
+
+// 3 ── Skills ----------------------------------------------------
+model SkillCategory {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String  @default("")
+  sortOrder   Int     @default(0)
+  skills      Skill[]
+
+  @@index([sortOrder])
+}
+
+model Skill {
+  id          String        @id @default(cuid())
+  name        String
+  categoryId  String
+  category    SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  levelLabel  String        @default("") // human label: Working / Advanced / Expert (admin-set)
+  proficiency Int? // 0-100, NULL = do not show a bar at all
+  note        String        @default("")
+  sortOrder   Int           @default(0)
+  isVisible   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+
+  @@index([categoryId, sortOrder])
+}
+
+// 4 ── Experience -------------------------------------------------
+model Experience {
+  id         String   @id @default(cuid())
+  company    String
+  role       String
+  employment String   @default("Internship")
+  location   String   @default("")
+  startDate  String   @default("") // YYYY-MM
+  endDate    String   @default("") // YYYY-MM or "" when current
+  isCurrent  Boolean  @default(false)
+  summary    String   @default("")
+  highlights String   @default("[]") // JSON string array
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+// 5 ── Education --------------------------------------------------
+model Education {
+  id          String   @id @default(cuid())
+  institution String
+  degree      String
+  field       String   @default("")
+  startYear   String   @default("")
+  endYear     String   @default("")
+  isCurrent   Boolean  @default(false)
+  grade       String   @default("")
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@index([sortOrder])
+}
+
+// 6 ── Certifications --------------------------------------------
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String   @default("")
+  credentialId  String   @default("")
+  credentialUrl String   @default("")
+  imageUrl      String   @default("")
+  description   String   @default("")
+  sortOrder     Int      @default(0)
+  isVisible     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  @@index([sortOrder])
+}
+
+// 7 ── Projects ---------------------------------------------------
+model Project {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  title       String
+  tagline     String           @default("")
+  summary     String           @default("")
+  problem     String           @default("")
+  objectives  String           @default("[]") // JSON string array
+  tools       String           @default("") // comma separated
+  methodology String           @default("")
+  keyFindings String           @default("[]") // JSON string array
+  results     String           @default("")
+  repoUrl     String           @default("")
+  liveUrl     String           @default("")
+  docUrl      String           @default("")
+  coverImage  String           @default("")
+  category    String           @default("Data Analytics")
+  status      String           @default("DRAFT") // DRAFT | PUBLISHED
+  featured    Boolean          @default(false)
+  sortOrder   Int              @default(0)
+  viewCount   Int              @default(0)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  images      ProjectImage[]
+  events      AnalyticsEvent[]
+
+  @@index([status, sortOrder])
+  @@index([slug])
+}
+
+// 8 ── Project images --------------------------------------------
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String  @default("")
+  caption   String  @default("")
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+// 9 ── Contact messages ------------------------------------------
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    String    @default("NEW") // NEW | READ | ARCHIVED
+  ip        String    @default("")
+  userAgent String    @default("")
+  spamFlag  Boolean   @default(false)
+  notified  Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+// 10 ─ Resume files ----------------------------------------------
+model ResumeFile {
+  id         String   @id @default(cuid())
+  label      String
+  fileName   String
+  storedPath String
+  mimeType   String
+  sizeBytes  Int
+  version    Int      @default(1)
+  checksum   String   @default("")
+  isActive   Boolean  @default(false) // exactly one active (public) resume
+  downloads  Int      @default(0)
+  uploadedAt DateTime @default(now())
+
+  @@index([isActive])
+  @@index([uploadedAt])
+}
+
+// 11 ─ Website settings (key-value JSON) -------------------------
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@index([key])
+}
+
+// 12 ─ Analytics events -----------------------------------------
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String // page_view | project_view | resume_download | contact_submit
+  path      String   @default("")
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  referrer  String   @default("")
+  sessionId String   @default("")
+  device    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@index([createdAt])
+  @@index([sessionId])
+  @@index([projectId])
+}
