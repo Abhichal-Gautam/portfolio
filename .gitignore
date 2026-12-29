@@ -1,0 +1,47 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next
+.next
+out
+build
+dist
+next-env.d.ts
+*.tsbuildinfo
+
+# env & secrets — everything except the template
+.env
+.env.*
+!.env.example
+ADMIN-CREDENTIALS*.txt
+
+# database
+prisma/data
+data
+*.db
+*.db-journal
+
+# uploads (back these up separately — see docs/DATABASE.md)
+storage/*
+!storage/.gitkeep
+!storage/*/.gitkeep
+
+# vercel CLI
+.vercel
+
+# generated QA artefacts
+qa-screens
+backups
+coverage
+
+# misc
+*.log
+.DS_Store
+.vscode
+.idea
+.env*
+
+# live QA screenshots (curated copies live in docs/screenshots)
+qa-live/
