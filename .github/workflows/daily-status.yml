@@ -1,0 +1,58 @@
+name: Daily site status
+
+# Runs every day at 10:30 UTC = 16:00 IST (4:00 PM) for the scheduled window below,
+# then stops on its own. GitHub's scheduler can start a few minutes late under load.
+on:
+  schedule:
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run even if the 7-day window has closed'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-status
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+  BASE: https://abhichal-portfolio.vercel.app
+
+jobs:
+  snapshot:
+    name: Probe the live site and record it
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          # the default GITHUB_TOKEN is enough — no PAT needed
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Take the snapshot
+        env:
+          # window closes after this UTC day; a manual run can ignore it
+          SCHEDULE_END: ${{ inputs.force == true && '' || '2027-01-05' }}
+        run: node scripts/health-snapshot.mjs
+
+      - name: Commit the result
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing changed — skipping the commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md docs/status/history.csv
+          git commit -m "chore(status): automated health snapshot $(date -u +%Y-%m-%d)"
+          git push
