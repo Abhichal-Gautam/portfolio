@@ -41,7 +41,10 @@ coverage
 .DS_Store
 .vscode
 .idea
+
+# `vercel` CLI appends this; it must not shadow the template negation above
 .env*
+!.env.example
 
 # live QA screenshots (curated copies live in docs/screenshots)
 qa-live/
