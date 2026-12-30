@@ -6,23 +6,23 @@
 
 | | |
 | --- | --- |
-| **Checked** | 30 Dec 2026, 1:48 am IST |
+| **Checked** | 30 Dec 2026, 11:23 pm IST |
 | **Target** | <https://abhichal-portfolio.vercel.app> |
 | **Verdict** | ✅ All routes healthy |
 | **Healthy routes** | 7 / 7 |
-| **Average TTFB** | 662 ms |
+| **Average TTFB** | 374 ms |
 
 ## Routes
 
 | | Path | Status | TTFB | Total | Size |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | `/` | 200 | 328 ms | 341 ms | 166 KB |
-| ✅ | `/projects` | 200 | 181 ms | 182 ms | 54.8 KB |
-| ✅ | `/projects/superstore-sales-analysis` | 200 | 163 ms | 165 ms | 83.1 KB |
-| ✅ | `/resume` | 200 | 2500 ms | 2556 ms | 45.3 KB |
-| ✅ | `/api/resume/view` | 200 | 1056 ms | 1172 ms | 46.0 KB |
-| ✅ | `/sitemap.xml` | 200 | 280 ms | 281 ms | 1.0 KB |
-| ✅ | `/robots.txt` | 200 | 129 ms | 129 ms | 0.2 KB |
+| ✅ | `/` | 200 | 139 ms | 147 ms | 166 KB |
+| ✅ | `/projects` | 200 | 58 ms | 59 ms | 54.8 KB |
+| ✅ | `/projects/superstore-sales-analysis` | 200 | 101 ms | 102 ms | 82.9 KB |
+| ✅ | `/resume` | 200 | 1108 ms | 1114 ms | 45.3 KB |
+| ✅ | `/api/resume/view` | 200 | 1033 ms | 1043 ms | 46.0 KB |
+| ✅ | `/sitemap.xml` | 200 | 109 ms | 110 ms | 1.0 KB |
+| ✅ | `/robots.txt` | 200 | 67 ms | 67 ms | 0.2 KB |
 
 ## Content assertions
 
@@ -38,6 +38,7 @@
 
 | Date (UTC) | Checked (IST) | Healthy | Avg TTFB (ms) |
 | --- | --- | --- | --- |
+| 2026-12-30 | "30 Dec 2026, 11:23 pm" | 7 | 7 | 374 |
 | 2026-12-29 | "30 Dec 2026, 1:48 am" | 7 | 7 | 662 |
 | 2026-12-29 | "30 Dec 2026, 1:33 am" | 7 | 7 | 435 |
 | 2026-12-29 | "30 Dec 2026, 1:24 am" | 7 | 7 | 702 |
